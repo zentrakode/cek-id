@@ -3,8 +3,8 @@
 API publik untuk mengecek berbagai ID dan akun digital: Dana, OVO, Gopay, Grab, ShopeePay, LinkAja, game, dan tagihan listrik. Metode **POST**, tinggal panggil, langsung dapat response. 🚀
 
 ---
-
 ## Endpoint
+
 `POST https://zentrakode.my.id/cekid/index.php`
 
 ---
@@ -42,8 +42,9 @@ API publik untuk mengecek berbagai ID dan akun digital: Dana, OVO, Gopay, Grab, 
 
 ## Contoh Request + Response
 
+
+### HTML FORM
 ```
-<!-- HTML Form -->
 
 <form action="https://zentrakode.my.id/cekid/index.php" method="POST">
   <label>Produk:</label>
@@ -52,9 +53,10 @@ API publik untuk mengecek berbagai ID dan akun digital: Dana, OVO, Gopay, Grab, 
   <input type="text" name="dest" value="081944507757">
   <button type="submit">Cek ID</button>
 </form>
+```
 
-<!-- JavaScript Fetch -->
-
+### JAVASCRIPT FETCH
+```
 <script>
 fetch("https://zentrakode.my.id/cekid/index.php", {
   method: "POST",
@@ -65,56 +67,70 @@ fetch("https://zentrakode.my.id/cekid/index.php", {
 .then(data => console.log(data))
 .catch(err => console.error(err));
 </script>
-
-<!-- cURL -->
-
+```
+### CURL
+```
 curl -X POST https://zentrakode.my.id/cekid/index.php \
 -d "product=CEKD" \
 -d "dest=081944507757"
+```
 
 
-
-// Berhasil (HTTP 200)
+### SUKSES
+```
 {
   "produk": "CEKD",
   "nomor": "081944507757",
   "sn": "DANA/DNID KHUXXXX ARDXXX",
   "status": "SUCCESS"
 }
+```
 
-// Gagal / Timeout (HTTP 200)
+### GAGAL / TIMEOUT
+```
 {
   "produk": "CEKD",
   "nomor": "081944507757",
   "status": "FAILED"
 }
+```
 
-// Data Kosong (HTTP 400)
+### DATA KOSONG (400) 
+```
 {
   "status": "error",
   "msg": "data kosong"
 }
+```
 
-// Produk Tidak Valid (HTTP 422)
+### PRODUK TIDAK VALID (422) 
+```
 {
   "status": "error",
   "msg": "produk tidak valid"
 }
+```
 
-// Nomor / ID Tidak Valid (5–20 digit, HTTP 422)
+### NOMOR / ID TIDAK VALID (422) 
+```
 {
   "status": "error",
   "msg": "nomor/ID harus angka 5–20 digit"
 }
+```
 
-// Limit Per IP Terlampaui (HTTP 429)
+### LIMIT PER IP TERLAMPAUI (429) 
+```
 {
   "status": "error",
   "msg": "limit 50 request per menit per IP"
 }
+```
 
-// Error Server / Koneksi Database (HTTP 500)
+### SERVER DOWN
+```
 {
   "status": "error",
   "msg": "koneksi database gagal"
 }
+```
